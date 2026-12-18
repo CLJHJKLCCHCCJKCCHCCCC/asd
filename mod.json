@@ -1,8 +1,10 @@
 {
-  "name": "Click on Steps Sub-step Input",
-  "id": "com.github.geode.click-on-steps",
-  "version": "1.0.0",
-  "description": "Allows injecting player inputs with 5000 FPS precision sub-steps, independent of monitor FPS",
-  "author": "Geode Modder",
-  "depends": ["geode"]
+  "geode": "v6.1.0",
+  "gd": {
+    "win": "2.2091"
+  },
+  "version": "v1.0.0",
+  "id": "zachbtw.substep-5000",
+  "name": "Substep 5000",
+  "developer": "zachbtw"
 }
