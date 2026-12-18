@@ -1,9 +1,18 @@
-cmake_minimum_required(VERSION 3.15)
-project(ClickOnSteps INPUT_LANGUAGES CXX)
+cmake_minimum_required(VERSION 3.21)
 
-find_package(Geode REQUIRED)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(click-on-steps MOD)
-target_link_libraries(click-on-steps PRIVATE Geode::Geode)
+if(DEFINED ENV{GEODE_SDK})
+    set(GEODE_SDK $ENV{GEODE_SDK})
+endif()
 
-geode_mod_exec(click-on-steps)
+include(${GEODE_SDK}/cmake/Geode.cmake)
+
+project(substep-5000 VERSION 1.0.0 LANGUAGES CXX)
+
+add_library(${PROJECT_NAME} SHARED
+    src/main.cpp
+)
+
+setup_geode_mod(${PROJECT_NAME})
